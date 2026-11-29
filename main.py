@@ -30,7 +30,13 @@ import ai_client
 import voice_input
 import voice_output
 from ui import FaithMainWindow
+from fastapi import FastAPI
 
+app = FastAPI(title="Mark-LVI AI Assistant")
+
+@app.get("/")
+def home():
+    return {"message": "Mark-LVI is online"}
 
 class FaithAgentApp:
     """Coordinates UI events, background task dispatching, and action execution."""
